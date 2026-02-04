@@ -46,6 +46,7 @@ A megfelelő távoli repository kezelő kiválasztása a projekt igényeitől, a
 
 | Parancs | Leírás |
 |---------|--------|
+| **Repository inicializálás és távoli beállítás** | |
 | git init | Új Git repository inicializálása a jelenlegi könyvtárban. |
 | ssh felhasznalo@szerver-cime "git init --bare /utvonal/a/repohoz.git" | Távoli szerveren üres (bare) repository létrehozása SSH-n keresztül, központi tároló céljából. |
 | gh repo create <repo-neve> --public | Új publikus repository létrehozása GitHub-on a GitHub CLI segítségével. |
@@ -54,37 +55,39 @@ A megfelelő távoli repository kezelő kiválasztása a projekt igényeitől, a
 | glab repo create <repo-neve> --private | Új privát repository létrehozása GitLab-on a GitLab CLI segítségével. |
 | git remote add origin <távoli-tárhely-URL-je> | Távoli repository hozzáadása origin néven a projekt összekapcsolásához. |
 | git clone <repo-url> | Meglévő repository klónozása a megadott URL-ről. |
-| git status | A jelenlegi munkakönyvtár állapotának megtekintése (módosított, hozzáadott, törölt fájlok). |
-| git diff | A módosítások megtekintése commit előtt. |
-| git stash | Módosítások ideiglenes elmentése a munkakönyvtárból anélkül, hogy commitot készítenél. |
-| git stash pop | Az utolsó elmentett stash visszaállítása a munkakönyvtárba. |
-| git add <állomány neve> | Megadott fájl hozzáadása a staging területhez (következő commitba kerül). |
+| git fetch | Legfrissebb változások letöltése a távoli repository-ból, de nem olvasztja be őket automatikusan. |
+| **Állapot és ellenőrzés** | |
+| git status | A jelenlegi munkakönyvtár állapotának megtekintése (módosított, hozzáadott, törölt fájlok) vagy konfliktusban lévő fájlok megtekintése. |
+| git log | A commit előzmények megtekintése időrendben. |
+| git diff | A módosítások megtekintése commit előtt vagy konfliktusok részletes megtekintése. |
+| **Staging és commit** | |
+| git add <állomány neve> | Megadott fájl hozzáadása a staging területhez (következő commitba kerül) vagy konfliktus feloldása után. |
 | git add . | Az összes módosított és új fájl hozzáadása a staging területhez. |
 | git commit -m "<commit üzenet>" | A staging területen lévő változások véglegesítése egy commitban, rövid leíró üzenettel. |
+| git commit | Konfliktusok feloldása után a merge véglegesítése commit-tal. |
+| git reset --hard <commit hash> | A repository visszaállítása egy korábbi commit állapotára (minden módosítás elveszik). |
+| git rm <állomány neve> | Fájl törlése a repository-ból és a munkakönyvtárból. |
+| git tag <tag-név> | Címke (tag) létrehozása egy adott commit-hoz (pl. verzió kiadás). |
+| git restore --staged <állomány neve> | Fájl eltávolítása a staging területről, ha újra szeretnéd feloldani a konfliktust. |
+| **Branch kezelés és összeolvasztás** | |
 | git branch <branch neve> | Új ág (branch) létrehozása a megadott névvel. |
+| git branch | Az összes helyi ág (branch) listázása. |
+| git branch -vv | Ágak listázása részletes információkkal, köztük a távoli állapottal. |
+| git branch --set-upstream-to=origin/<távoli-branch-neve> | Helyi ág összekapcsolása a távoli ággal (upstream beállítása). |
 | git checkout -b <új-branch-neve> | Új ág létrehozása és azonnali átváltás rá. |
 | git checkout <létező branch neve> | Átváltás a megadott létező ágra. |
 | git merge <branch neve> | Egy másik branch változásainak beolvasztása az aktuális branch-be. |
 | git rebase <branch neve> | Egy branch commitjainak áthelyezése egy másik branch-re (haladó művelet). |
-| git branch | Az összes helyi ág (branch) listázása. |
-| git branch -vv | Ágak listázása részletes információkkal, köztük a távoli állapottal. |
-| git branch --set-upstream-to=origin/<távoli-branch-neve> | Helyi ág összekapcsolása a távoli ággal (upstream beállítása). |
 | git push -u origin <branch neve> | Helyi ág feltöltése a távoli repository-ba és upstream beállítása. |
 | git push | Minden helyi commit feltöltése a távoli repository-ba. |
 | git pull | Legfrissebb változások letöltése és beolvasztása a távoli repository-ból. |
-| git log | A commit előzmények megtekintése időrendben. |
-| git reset --hard <commit hash> | A repository visszaállítása egy korábbi commit állapotára (minden módosítás elveszik). |
-| git rm <állomány neve> | Fájl törlése a repository-ból és a munkakönyvtárból. |
-| git tag <tag-név> | Címke (tag) létrehozása egy adott commit-hoz (pl. verzió kiadás). |
-| git fetch | Legfrissebb változások letöltése a távoli repository-ból, de nem olvasztja be őket automatikusan. |
+| **Stash** | |
+| git stash | Módosítások ideiglenes elmentése a munkakönyvtárból anélkül, hogy commitot készítenél. |
+| git stash pop | Az utolsó elmentett stash visszaállítása a munkakönyvtárba. |
+| **Merge conflict megoldás** | |
 | git mergetool | Külső eszköz használata a merge conflictok feloldásához. |
-| git status | A konfliktusban lévő fájlok megtekintése. |
-| git diff | A konfliktusok részletes megtekintése. |
-| git add <állomány neve> | Konfliktus feloldása után a fájl hozzáadása a staging területhez. |
-| git commit | Konfliktusok feloldása után a merge véglegesítése commit-tal. |
 | git checkout --ours <állomány neve> | A konfliktusban lévő fájl saját (current branch) verziójának megtartása. |
 | git checkout --theirs <állomány neve> | A konfliktusban lévő fájl beolvasztott (incoming branch) verziójának megtartása. |
-| git restore --staged <állomány neve> | Fájl eltávolítása a staging területről, ha újra szeretnéd feloldani a konfliktust. |
 
 ---
 

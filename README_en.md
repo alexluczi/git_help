@@ -46,6 +46,7 @@ Choosing the right remote repository manager depends on your project's needs, te
 
 | Command | Description |
 |---------|------------|
+| **Repository Initialization & Remote Setup** | |
 | git init | Initialize a new Git repository in the current directory. |
 | ssh user@server "git init --bare /path/to/repo.git" | Create a bare repository on a remote server via SSH for central storage. |
 | gh repo create <repo-name> --public | Create a new public repository on GitHub using the GitHub CLI. |
@@ -54,37 +55,39 @@ Choosing the right remote repository manager depends on your project's needs, te
 | glab repo create <repo-name> --private | Create a new private repository on GitLab using the GitLab CLI. |
 | git remote add origin <remote-repo-URL> | Add a remote repository named origin to link the project. |
 | git clone <repo-url> | Clone an existing repository from the given URL. |
-| git status | View the current working directory status (modified, added, deleted files). |
-| git diff | View changes before committing. |
-| git stash | Temporarily save changes in the working directory without committing. |
-| git stash pop | Restore the last stashed changes to the working directory. |
-| git add <file-name> | Add the specified file to the staging area (for the next commit). |
+| git fetch | Download the latest changes from the remote repository without merging. |
+| **Status & Inspection** | |
+| git status | View the current working directory status (modified, added, deleted files) or files in conflict. |
+| git log | View commit history in chronological order. |
+| git diff | View changes before committing or details of conflicts. |
+| **Staging & Committing** | |
+| git add <file-name> | Add the specified file to the staging area (for the next commit) or after resolving a conflict. |
 | git add . | Add all modified and new files to the staging area. |
 | git commit -m "<commit message>" | Finalize changes in the staging area into a commit with a short message. |
+| git commit | Finalize the merge after resolving conflicts. |
+| git reset --hard <commit hash> | Reset the repository to a previous commit (all changes lost). |
+| git rm <file-name> | Remove a file from the repository and working directory. |
+| git tag <tag-name> | Create a tag for a specific commit (e.g., for a release). |
+| git restore --staged <file-name> | Remove a file from the staging area if you want to resolve the conflict again. |
+| **Branching & Merging** | |
 | git branch <branch-name> | Create a new branch with the given name. |
+| git branch | List all local branches. |
+| git branch -vv | List branches with detailed information, including remote status. |
+| git branch --set-upstream-to=origin/<remote-branch-name> | Link a local branch to a remote branch (set upstream). |
 | git checkout -b <new-branch-name> | Create and switch to a new branch. |
 | git checkout <existing-branch-name> | Switch to the specified existing branch. |
 | git merge <branch-name> | Merge changes from another branch into the current branch. |
 | git rebase <branch-name> | Move commits from one branch onto another (advanced operation). |
-| git branch | List all local branches. |
-| git branch -vv | List branches with detailed information, including remote status. |
-| git branch --set-upstream-to=origin/<remote-branch-name> | Link a local branch to a remote branch (set upstream). |
 | git push -u origin <branch-name> | Push a local branch to the remote repository and set upstream. |
 | git push | Push all local commits to the remote repository. |
 | git pull | Download and merge the latest changes from the remote repository. |
-| git log | View commit history in chronological order. |
-| git reset --hard <commit hash> | Reset the repository to a previous commit (all changes lost). |
-| git rm <file-name> | Remove a file from the repository and working directory. |
-| git tag <tag-name> | Create a tag for a specific commit (e.g., for a release). |
-| git fetch | Download the latest changes from the remote repository without merging. |
+| **Stash** | |
+| git stash | Temporarily save changes in the working directory without committing. |
+| git stash pop | Restore the last stashed changes to the working directory. |
+| **Merge Conflict Resolution** | |
 | git mergetool | Use an external tool to resolve merge conflicts. |
-| git status | View files in conflict. |
-| git diff | View details of conflicts. |
-| git add <file-name> | After resolving a conflict, add the file to the staging area. |
-| git commit | Finalize the merge after resolving conflicts. |
 | git checkout --ours <file-name> | Keep the current branch's version of a conflicted file. |
 | git checkout --theirs <file-name> | Keep the incoming branch's version of a conflicted file. |
-| git restore --staged <file-name> | Remove a file from the staging area if you want to resolve the conflict again. |
 
 ---
 
